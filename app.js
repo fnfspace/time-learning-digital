@@ -271,7 +271,9 @@ function updateArrows() {
 }
 
 function createSpeakerIcon(word, delay = 2000) {
-  const speakerIcon = document.createElement("div");
+  const speakerIcon = document.createElement("button");
+  speakerIcon.type = "button";
+  speakerIcon.setAttribute("aria-label", "시간 다시 듣기");
   speakerIcon.textContent = "🔊";
   speakerIcon.className = "speaker-icon";
   speakerIcon.style.visibility = "hidden";
@@ -456,7 +458,6 @@ function showStage3() {
 
   if (speakerArea) {
     speakerArea.innerHTML = "";
-    speakerArea.style.visibility = "hidden";
     speakerArea.style.display = "none";
   }
   if (optionsContainer) {
@@ -504,7 +505,8 @@ function showStage3Page(pageIndex) {
   stage3.innerHTML = "";
 
   stage3Pages[pageIndex].forEach(item => {
-    const clockDiv = document.createElement("div");
+    const clockDiv = document.createElement("button");
+    clockDiv.type = "button";
     clockDiv.className = "clock-item";
     clockDiv.textContent = item.text;
     clockDiv.onclick = () => speakWord(item.speech);
